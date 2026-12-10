@@ -16,14 +16,6 @@ THOT Logged In Until Automator 是一款浏览器扩展。在您登录 Salesforc
 | --- | --- |
 | Microsoft Edge | [从 Edge 加载项商店安装](https://microsoftedge.microsoft.com/addons/detail/nkglpgcpgfpiigpkhlfjnndifnpgfngg) |
 | Firefox | [从 Firefox 附加组件商店安装](https://addons.mozilla.org/en-US/firefox/addon/thot-logged-in-until-automator/) |
-| Google Chrome | 手动加载（见下文） |
-
-本工具未发布到 Chrome 应用商店。Chrome 用户请按以下步骤安装：
-
-1. 将扩展文件解压缩到本地文件夹。
-2. 在地址栏打开 `chrome://extensions`。
-3. 启用右上角的**开发者模式**。
-4. 点击**加载已解压的扩展程序**（Load unpacked），选择解压后的扩展文件夹。
 
 ### 设置项
 
@@ -35,7 +27,8 @@ THOT Logged In Until Automator 是一款浏览器扩展。在您登录 Salesforc
 | Logged In Until 目标时间 | 更新后的 Logged In Until 时间。 |
 | 每天自动执行时间 | 每天定时执行更新操作的时间。 |
 | 执行日（星期） | 选择每周哪几天执行更新，默认周一至周五。全部不选表示暂停执行。 |
-| 自动刷新 Salesforce 标签页 | 每隔多少分钟刷新一次已打开的 Salesforce 标签页，默认 120 分钟。 |
+| 自动刷新 Salesforce 标签页 | 每隔多少分钟刷新一次已打开的 Salesforce 标签页，默认 120 分钟。关闭该总开关后，下面的选项和刷新频率会一并变灰。 |
+| 仅在非工作时间自动刷新 | 位于“自动刷新 Salesforce 标签页”右侧，默认勾选。勾选后仅在非工作时间刷新，规则见下文。 |
 
 ### 执行结果通知
 
@@ -52,6 +45,14 @@ THOT Logged In Until Automator 是一款浏览器扩展。在您登录 Salesforc
 
 Salesforce 使用 SSO 登录。如果一段时间内没有任何操作，Salesforce 会自动将您登出。**自动刷新 Salesforce 标签页**功能会按指定频率刷新页面，避免您被登出。这样浏览器便可每天自动更新 Logged In Until 时间，无需您每天手动登录 Salesforce。
 
+**“仅在非工作时间自动刷新”的规则：**
+
+- 勾选后，仅在所选时区内，从“Logged In Until 目标时间”到次日“每天自动执行时间”之间刷新，例如 18:00 至次日 09:00。起点包含，终点不包含：18:00 会刷新，09:00 不会。夏令时会自动处理。
+- 窗口之外，定时器触发时直接跳过，刷新频率仍按设置的分钟数计时。
+- 取消勾选后，恢复为全天按频率刷新。
+- 窗口只看时刻，不区分星期，因此周末白天（如周六 09:00 至 18:00）不在窗口内，不会刷新。
+- 若目标时间早于或等于执行时间（如 06:00 对 09:00），窗口覆盖全天，会一直刷新。正常设置（目标时间晚于执行时间）不受影响。
+
 ### 注意事项
 
 - **请自行确认结果。** 本工具仅用于辅助设置 Logged In Until 时间，请务必确认时间是否已成功设置。
@@ -62,6 +63,7 @@ Salesforce 使用 SSO 登录。如果一段时间内没有任何操作，Salesfo
 
 | 版本 | 更新内容 |
 | --- | --- |
+| 0.4.4 | 新增“仅在非工作时间自动刷新”选项（Edge 版和 Firefox 版）。 |
 | 0.4.3 | 新增“执行日（星期）”设置。 |
 | 0.4.1 | 新增自动刷新 Salesforce 标签页功能。 |
 | 0.3.0 | 支持按时区设置 Logged In Until 时间。 |
@@ -80,14 +82,6 @@ THOT Logged In Until Automator is a browser extension. Once you are logged in to
 | --- | --- |
 | Microsoft Edge | [Install from Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/nkglpgcpgfpiigpkhlfjnndifnpgfngg) |
 | Firefox | [Install from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/thot-logged-in-until-automator/) |
-| Google Chrome | Load manually (see below) |
-
-This tool is not published on the Chrome Web Store. To install it in Chrome:
-
-1. Unzip the extension files to a local folder.
-2. Enter `chrome://extensions` in the address bar.
-3. Turn on **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the unzipped extension folder.
 
 ### Settings
 
@@ -99,7 +93,8 @@ This tool is not published on the Chrome Web Store. To install it in Chrome:
 | Logged In Until Target Time | The new Logged In Until time to be set. |
 | Daily Execution Time | The time of day at which the update runs. |
 | Execution Days | The days of the week on which the update runs. Defaults to Monday through Friday. Clearing all days pauses execution. |
-| Auto-Refresh Salesforce Tabs | How often, in minutes, open Salesforce tabs are refreshed. Defaults to 120 minutes. |
+| Auto-Refresh Salesforce Tabs | How often, in minutes, open Salesforce tabs are refreshed. Defaults to 120 minutes. Turning this master switch off also greys out the option below and the refresh interval. |
+| Auto-Refresh Only Outside Working Hours | Located to the right of "Auto-Refresh Salesforce Tabs" and checked by default. When checked, tabs are refreshed only outside working hours (rules below). |
 
 ### Notifications
 
@@ -116,6 +111,14 @@ Each time the update runs, a notification appears in the bottom-right corner of 
 
 Salesforce uses single sign-on (SSO) and logs you out automatically after a period of inactivity. **Auto-Refresh Salesforce Tabs** reloads the pages at the interval you set to keep you logged in. This lets the browser update your Logged In Until time every day without you having to log in to Salesforce manually each day.
 
+**Rules for "Auto-Refresh Only Outside Working Hours":**
+
+- When checked, tabs are refreshed only within the selected time zone, from the Logged In Until Target Time to the Daily Execution Time of the next day, for example 18:00 to 09:00 the next day. The start is inclusive and the end is exclusive: 18:00 refreshes, 09:00 does not. Daylight saving time is handled automatically.
+- Outside this window, the timer simply skips the refresh, and the refresh interval keeps counting in the configured number of minutes.
+- When unchecked, tabs are refreshed all day at the configured interval.
+- The window considers the time of day only, not the day of the week. Weekend daytime (for example, Saturday 09:00 to 18:00) falls outside the window, so no refresh happens then.
+- If the target time is earlier than or equal to the execution time (for example, 06:00 versus 09:00), the window covers the whole day and tabs are always refreshed. A normal setup, where the target time is later than the execution time, is not affected.
+
 ### Important Notes
 
 - **Verify the result.** This tool only assists you in setting the Logged In Until time. Please confirm that it has been set successfully.
@@ -126,6 +129,7 @@ Salesforce uses single sign-on (SSO) and logs you out automatically after a peri
 
 | Version | Changes |
 | --- | --- |
+| 0.4.4 | Added the "Auto-Refresh Only Outside Working Hours" option (Edge and Firefox versions). |
 | 0.4.3 | Added the Execution Days setting. |
 | 0.4.1 | Added auto-refresh for Salesforce tabs. |
 | 0.3.0 | Added time-zone-based setting of the Logged In Until time. |
@@ -144,14 +148,6 @@ THOT Logged In Until Automator はブラウザー拡張機能です。Salesforce
 | --- | --- |
 | Microsoft Edge | [Edge アドオンからインストール](https://microsoftedge.microsoft.com/addons/detail/nkglpgcpgfpiigpkhlfjnndifnpgfngg) |
 | Firefox | [Firefox Add-ons からインストール](https://addons.mozilla.org/en-US/firefox/addon/thot-logged-in-until-automator/) |
-| Google Chrome | 手動で読み込み（下記参照） |
-
-本ツールは Chrome ウェブストアでは公開していません。Chrome では次の手順でインストールしてください。
-
-1. 拡張機能のファイルをローカルフォルダーに展開します。
-2. アドレスバーに `chrome://extensions` を入力して開きます。
-3. 右上の**デベロッパー モード**を有効にします。
-4. **パッケージ化されていない拡張機能を読み込む**（Load unpacked）をクリックし、展開した拡張機能のフォルダーを選択します。
 
 ### 設定項目
 
@@ -163,7 +159,8 @@ THOT Logged In Until Automator はブラウザー拡張機能です。Salesforce
 | Logged In Until の目標時刻 | 更新後の Logged In Until の時刻を指定します。 |
 | 毎日の自動実行時刻 | 更新処理を毎日実行する時刻を指定します。 |
 | 実行曜日 | 更新を実行する曜日を選択します。既定は月曜日から金曜日です。すべて未選択にすると、実行が一時停止されます。 |
-| Salesforce タブの自動更新 | 開いている Salesforce タブを再読み込みする間隔（分）を指定します。既定は 120 分です。 |
+| Salesforce タブの自動更新 | 開いている Salesforce タブを再読み込みする間隔（分）を指定します。既定は 120 分です。このマスタースイッチをオフにすると、下のオプションと更新間隔もグレーアウトされます。 |
+| 非勤務時間のみ自動更新 | 「Salesforce タブの自動更新」の右側にあり、既定でオンです。オンの場合、非勤務時間にのみ更新します（ルールは下記）。 |
 
 ### 実行結果の通知
 
@@ -180,6 +177,14 @@ THOT Logged In Until Automator はブラウザー拡張機能です。Salesforce
 
 Salesforce は SSO（シングル サインオン）でログインするため、一定時間操作がないと自動的にログアウトされます。**Salesforce タブの自動更新**は、指定した間隔でページを再読み込みしてログアウトを防ぎます。これにより、毎日手動で Salesforce にログインしなくても、ブラウザーが Logged In Until の時刻を毎日自動更新できます。
 
+**「非勤務時間のみ自動更新」のルール：**
+
+- オンの場合、選択したタイムゾーンで、「Logged In Until の目標時刻」から翌日の「毎日の自動実行時刻」までの間だけ更新します（例：18:00 から翌日 09:00）。開始時刻は含み、終了時刻は含みません。18:00 は更新され、09:00 は更新されません。夏時間は自動的に考慮されます。
+- この時間帯の外では、タイマーが作動しても更新をスキップします。更新間隔は設定した分数のまま数え続けます。
+- オフにすると、従来どおり終日、設定した間隔で更新します。
+- 時間帯は時刻のみで判定し、曜日は区別しません。そのため、週末の日中（例：土曜日 09:00 から 18:00）は対象外となり、更新されません。
+- 目標時刻が実行時刻より前、または同じ場合（例：06:00 と 09:00）は、時間帯が終日をカバーし、常に更新されます。通常の設定（目標時刻が実行時刻より後）には影響しません。
+
 ### 注意事項
 
 - **結果を必ず確認してください。** 本ツールは Logged In Until の設定を補助するものです。正しく設定されたかどうかは、ご自身で確認してください。
@@ -190,6 +195,7 @@ Salesforce は SSO（シングル サインオン）でログインするため�
 
 | バージョン | 変更内容 |
 | --- | --- |
+| 0.4.4 | 「非勤務時間のみ自動更新」オプションを追加しました（Edge 版・Firefox 版）。 |
 | 0.4.3 | 「実行曜日」の設定を追加しました。 |
 | 0.4.1 | Salesforce タブの自動更新機能を追加しました。 |
 | 0.3.0 | タイムゾーンを指定して Logged In Until の時刻を設定する機能を追加しました。 |

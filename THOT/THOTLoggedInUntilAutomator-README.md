@@ -16,6 +16,17 @@ THOT Logged In Until Automator 是一款浏览器扩展。在您登录 Salesforc
 | --- | --- |
 | Microsoft Edge | [从 Edge 加载项商店安装](https://microsoftedge.microsoft.com/addons/detail/nkglpgcpgfpiigpkhlfjnndifnpgfngg) |
 | Firefox | [从 Firefox 附加组件商店安装](https://addons.mozilla.org/en-US/firefox/addon/thot-logged-in-until-automator/) |
+| Google Chrome | 通过变通方法手动加载（见下文） |
+
+本工具未发布到 Chrome 应用商店。Chrome 用户可按以下方法使用：
+
+1. 下载 [THOTAutomator-GetCRX.ps1.txt](https://litbyte.github.io/docs/THOT/THOTAutomator-GetCRX.ps1.txt)，将文件扩展名改为 `.ps1`。
+2. 在 PowerShell 中执行该文件，将 Edge 版扩展下载为 `.crx` 文件。
+3. 在 Chrome 中载入 `.crx`：
+   1. 将 `.crx` 文件解压缩到本地文件夹。
+   2. 在地址栏打开 `chrome://extensions`。
+   3. 启用右上角的**开发者模式**。
+   4. 点击**加载已解压的扩展程序**（Load unpacked），选择解压后的文件夹。
 
 ### 设置项
 
@@ -82,6 +93,17 @@ THOT Logged In Until Automator is a browser extension. Once you are logged in to
 | --- | --- |
 | Microsoft Edge | [Install from Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/nkglpgcpgfpiigpkhlfjnndifnpgfngg) |
 | Firefox | [Install from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/thot-logged-in-until-automator/) |
+| Google Chrome | Load manually via a workaround (see below) |
+
+This tool is not published on the Chrome Web Store. Chrome users can use it as follows:
+
+1. Download [THOTAutomator-GetCRX.ps1.txt](https://litbyte.github.io/docs/THOT/THOTAutomator-GetCRX.ps1.txt) and change the file extension to `.ps1`.
+2. Run the file in PowerShell to download the Edge extension as a `.crx` file.
+3. Load the `.crx` in Chrome:
+   1. Unzip the `.crx` file to a local folder.
+   2. Enter `chrome://extensions` in the address bar.
+   3. Turn on **Developer mode** in the top-right corner.
+   4. Click **Load unpacked** and select the unzipped folder.
 
 ### Settings
 
@@ -148,6 +170,17 @@ THOT Logged In Until Automator はブラウザー拡張機能です。Salesforce
 | --- | --- |
 | Microsoft Edge | [Edge アドオンからインストール](https://microsoftedge.microsoft.com/addons/detail/nkglpgcpgfpiigpkhlfjnndifnpgfngg) |
 | Firefox | [Firefox Add-ons からインストール](https://addons.mozilla.org/en-US/firefox/addon/thot-logged-in-until-automator/) |
+| Google Chrome | 回避策で手動読み込み（下記参照） |
+
+本ツールは Chrome ウェブストアでは公開していません。Chrome では次の方法で利用できます。
+
+1. [THOTAutomator-GetCRX.ps1.txt](https://litbyte.github.io/docs/THOT/THOTAutomator-GetCRX.ps1.txt) をダウンロードし、拡張子を `.ps1` に変更します。
+2. PowerShell でこのファイルを実行し、Edge 版の拡張機能を `.crx` ファイルとしてダウンロードします。
+3. Chrome で `.crx` を読み込みます。
+   1. `.crx` ファイルをローカルフォルダーに展開します。
+   2. アドレスバーに `chrome://extensions` を入力して開きます。
+   3. 右上の**デベロッパー モード**を有効にします。
+   4. **パッケージ化されていない拡張機能を読み込む**（Load unpacked）をクリックし、展開したフォルダーを選択します。
 
 ### 設定項目
 

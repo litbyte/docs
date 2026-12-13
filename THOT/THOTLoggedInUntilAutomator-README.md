@@ -35,8 +35,8 @@ THOT Logged In Until Automator 是一款浏览器扩展。在您登录 Salesforc
 | 界面语言 (UI Language) | 支持中文、英文、日语、韩语、法语、西班牙语和德语。 |
 | Salesforce 域名 (My Domain) | 默认值为 `ptc.lightning.force.com`，留空则自动使用默认值。测试时可使用 `ptc--test.sandbox.lightning.force.com`。 |
 | 时区选择 | 选择期望生效的目标时区。以下时间和星期均以该时区为准。 |
-| Logged In Until 目标时间 | 更新后的 Logged In Until 时间。 |
 | 每天自动执行时间 | 每天定时执行更新操作的时间。 |
+| Logged In Until 目标时间 | 更新后的 Logged In Until 时间。 |
 | 执行日（星期） | 选择每周哪几天执行更新，默认周一至周五。全部不选表示暂停执行。 |
 | 自动刷新 Salesforce 标签页 | 每隔多少分钟刷新一次已打开的 Salesforce 标签页，默认 120 分钟。关闭该总开关后，下面的选项和刷新频率会一并变灰。 |
 | 仅在非工作时间自动刷新 | 位于“自动刷新 Salesforce 标签页”右侧，默认勾选。勾选后仅在非工作时间刷新，规则见下文。 |
@@ -58,11 +58,15 @@ Salesforce 使用 SSO 登录。如果一段时间内没有任何操作，Salesfo
 
 **“仅在非工作时间自动刷新”的规则：**
 
-- 勾选后，仅在所选时区内，从“Logged In Until 目标时间”到次日“每天自动执行时间”之间刷新，例如 18:00 至次日 09:00。起点包含，终点不包含：18:00 会刷新，09:00 不会。夏令时会自动处理。
-- 窗口之外，定时器触发时直接跳过，刷新频率仍按设置的分钟数计时。
-- 取消勾选后，恢复为全天按频率刷新。
-- 窗口只看时刻，不区分星期，因此周末白天（如周六 09:00 至 18:00）不在窗口内，不会刷新。
-- 若目标时间早于或等于执行时间（如 06:00 对 09:00），窗口覆盖全天，会一直刷新。正常设置（目标时间晚于执行时间）不受影响。
+- **工作时间**：仅在“执行日”内，从“每天自动执行时间”到“Logged In Until 目标时间”（含起点，不含终点），按所选时区计算。其余时间均为非工作时间，包括执行日的早晚以及非执行日的全天。
+- 勾选后，仅在非工作时间按设定频率刷新。取消勾选后，每天全天按设定频率刷新。
+- 示例（执行日为周一至周五，GMT+8，执行时间 09:00，目标时间 18:00）：
+  - 周一至周五 09:00–18:00：不刷新。
+  - 周一至周四 18:00 至次日 09:00：刷新。
+  - 周五 18:00 起至下周一 09:00：持续刷新，包括整个周末。
+- 目标时间早于或等于执行时间（如夜班 22:00 至 06:00）：工作时间跨午夜，结束于次日的目标时间。夜班从周五开始的，工作时间延续到周六早上。
+- 执行日全部不选（暂停更新）：没有工作时间，勾选后全天刷新。
+- 夏令时：按所选时区的当地时间计算，夏令时切换日同样正确。
 
 ### 注意事项
 
@@ -74,6 +78,7 @@ Salesforce 使用 SSO 登录。如果一段时间内没有任何操作，Salesfo
 
 | 版本 | 更新内容 |
 | --- | --- |
+| 0.4.5 | 调整“工作时间”的判定规则，并调换设置页中“每天自动执行时间”与“Logged In Until 目标时间”的顺序（Edge 版和 Firefox 版）。 |
 | 0.4.4 | 新增“仅在非工作时间自动刷新”选项（Edge 版和 Firefox 版）。 |
 | 0.4.3 | 新增“执行日（星期）”设置。 |
 | 0.4.1 | 新增自动刷新 Salesforce 标签页功能。 |
@@ -112,8 +117,8 @@ This tool is not published on the Chrome Web Store. Chrome users can use it as f
 | UI Language | Chinese, English, Japanese, Korean, French, Spanish, and German. |
 | Salesforce Domain (My Domain) | Defaults to `ptc.lightning.force.com`; the default is used if left blank. For testing, you can use `ptc--test.sandbox.lightning.force.com`. |
 | Time Zone | The time zone your settings apply to. All times and weekdays below are based on it. |
-| Logged In Until Target Time | The new Logged In Until time to be set. |
 | Daily Execution Time | The time of day at which the update runs. |
+| Logged In Until Target Time | The new Logged In Until time to be set. |
 | Execution Days | The days of the week on which the update runs. Defaults to Monday through Friday. Clearing all days pauses execution. |
 | Auto-Refresh Salesforce Tabs | How often, in minutes, open Salesforce tabs are refreshed. Defaults to 120 minutes. Turning this master switch off also greys out the option below and the refresh interval. |
 | Auto-Refresh Only Outside Working Hours | Located to the right of "Auto-Refresh Salesforce Tabs" and checked by default. When checked, tabs are refreshed only outside working hours (rules below). |
@@ -135,11 +140,15 @@ Salesforce uses single sign-on (SSO) and logs you out automatically after a peri
 
 **Rules for "Auto-Refresh Only Outside Working Hours":**
 
-- When checked, tabs are refreshed only within the selected time zone, from the Logged In Until Target Time to the Daily Execution Time of the next day, for example 18:00 to 09:00 the next day. The start is inclusive and the end is exclusive: 18:00 refreshes, 09:00 does not. Daylight saving time is handled automatically.
-- Outside this window, the timer simply skips the refresh, and the refresh interval keeps counting in the configured number of minutes.
-- When unchecked, tabs are refreshed all day at the configured interval.
-- The window considers the time of day only, not the day of the week. Weekend daytime (for example, Saturday 09:00 to 18:00) falls outside the window, so no refresh happens then.
-- If the target time is earlier than or equal to the execution time (for example, 06:00 versus 09:00), the window covers the whole day and tabs are always refreshed. A normal setup, where the target time is later than the execution time, is not affected.
+- **Working hours**: only on Execution Days, from the Daily Execution Time to the Logged In Until Target Time (start inclusive, end exclusive), calculated in the selected time zone. All other times count as non-working hours, including the early mornings and evenings of Execution Days and the whole of non-Execution Days.
+- When checked, tabs are refreshed at the configured interval only during non-working hours. When unchecked, tabs are refreshed all day, every day, at the configured interval.
+- Example (Execution Days Monday to Friday, GMT+8, execution time 09:00, target time 18:00):
+  - Monday to Friday 09:00–18:00: no refresh.
+  - Monday to Thursday 18:00 to 09:00 the next day: refresh.
+  - From Friday 18:00 until the following Monday 09:00: refresh continuously, including the whole weekend.
+- If the target time is earlier than or equal to the execution time (for example, a night shift from 22:00 to 06:00), working hours cross midnight and end at the target time on the next day. For a night shift that starts on Friday, working hours extend into Saturday morning.
+- If no Execution Days are selected (updates paused), there are no working hours, so when checked, tabs are refreshed all day.
+- Daylight saving time: calculated in the local time of the selected time zone, so days when the clocks change are handled correctly.
 
 ### Important Notes
 
@@ -151,6 +160,7 @@ Salesforce uses single sign-on (SSO) and logs you out automatically after a peri
 
 | Version | Changes |
 | --- | --- |
+| 0.4.5 | Changed how working hours are determined, and swapped the order of "Daily Execution Time" and "Logged In Until Target Time" on the settings page (Edge and Firefox versions). |
 | 0.4.4 | Added the "Auto-Refresh Only Outside Working Hours" option (Edge and Firefox versions). |
 | 0.4.3 | Added the Execution Days setting. |
 | 0.4.1 | Added auto-refresh for Salesforce tabs. |
@@ -189,8 +199,8 @@ THOT Logged In Until Automator はブラウザー拡張機能です。Salesforce
 | 表示言語 (UI Language) | 中国語、英語、日本語、韓国語、フランス語、スペイン語、ドイツ語に対応しています。 |
 | Salesforce ドメイン (My Domain) | 既定値は `ptc.lightning.force.com` です。空欄の場合は既定値が使用されます。テストには `ptc--test.sandbox.lightning.force.com` を使用できます。 |
 | タイムゾーン | 設定の基準となるタイムゾーンを選択します。以下の時刻と曜日は、すべてこのタイムゾーンが基準です。 |
-| Logged In Until の目標時刻 | 更新後の Logged In Until の時刻を指定します。 |
 | 毎日の自動実行時刻 | 更新処理を毎日実行する時刻を指定します。 |
+| Logged In Until の目標時刻 | 更新後の Logged In Until の時刻を指定します。 |
 | 実行曜日 | 更新を実行する曜日を選択します。既定は月曜日から金曜日です。すべて未選択にすると、実行が一時停止されます。 |
 | Salesforce タブの自動更新 | 開いている Salesforce タブを再読み込みする間隔（分）を指定します。既定は 120 分です。このマスタースイッチをオフにすると、下のオプションと更新間隔もグレーアウトされます。 |
 | 非勤務時間のみ自動更新 | 「Salesforce タブの自動更新」の右側にあり、既定でオンです。オンの場合、非勤務時間にのみ更新します（ルールは下記）。 |
@@ -212,11 +222,15 @@ Salesforce は SSO（シングル サインオン）でログインするため�
 
 **「非勤務時間のみ自動更新」のルール：**
 
-- オンの場合、選択したタイムゾーンで、「Logged In Until の目標時刻」から翌日の「毎日の自動実行時刻」までの間だけ更新します（例：18:00 から翌日 09:00）。開始時刻は含み、終了時刻は含みません。18:00 は更新され、09:00 は更新されません。夏時間は自動的に考慮されます。
-- この時間帯の外では、タイマーが作動しても更新をスキップします。更新間隔は設定した分数のまま数え続けます。
-- オフにすると、従来どおり終日、設定した間隔で更新します。
-- 時間帯は時刻のみで判定し、曜日は区別しません。そのため、週末の日中（例：土曜日 09:00 から 18:00）は対象外となり、更新されません。
-- 目標時刻が実行時刻より前、または同じ場合（例：06:00 と 09:00）は、時間帯が終日をカバーし、常に更新されます。通常の設定（目標時刻が実行時刻より後）には影響しません。
+- **勤務時間**：「実行曜日」に該当する日のうち、「毎日の自動実行時刻」から「Logged In Until の目標時刻」まで（開始を含み、終了は含まない）です。選択したタイムゾーンで計算します。それ以外はすべて非勤務時間で、実行曜日の早朝・夜間と、実行曜日以外の終日を含みます。
+- オンの場合、非勤務時間にのみ、設定した間隔で更新します。オフの場合は、毎日終日、設定した間隔で更新します。
+- 例（実行曜日が月曜日から金曜日、GMT+8、実行時刻 09:00、目標時刻 18:00）：
+  - 月曜日から金曜日の 09:00～18:00：更新しません。
+  - 月曜日から木曜日の 18:00 から翌日 09:00：更新します。
+  - 金曜日 18:00 から翌週月曜日 09:00 まで：週末を含め、継続して更新します。
+- 目標時刻が実行時刻より前、または同じ場合（例：夜勤の 22:00 から 06:00）：勤務時間は午前 0 時をまたぎ、翌日の目標時刻に終わります。金曜日に始まる夜勤の場合、勤務時間は土曜日の朝まで続きます。
+- 実行曜日がすべて未選択（更新の一時停止）の場合：勤務時間がないため、オンにすると終日更新します。
+- 夏時間：選択したタイムゾーンの現地時刻で計算するため、時刻が切り替わる日も正しく処理されます。
 
 ### 注意事項
 
@@ -228,6 +242,7 @@ Salesforce は SSO（シングル サインオン）でログインするため�
 
 | バージョン | 変更内容 |
 | --- | --- |
+| 0.4.5 | 「勤務時間」の判定ルールを変更し、設定画面の「毎日の自動実行時刻」と「Logged In Until の目標時刻」の順序を入れ替えました（Edge 版・Firefox 版）。 |
 | 0.4.4 | 「非勤務時間のみ自動更新」オプションを追加しました（Edge 版・Firefox 版）。 |
 | 0.4.3 | 「実行曜日」の設定を追加しました。 |
 | 0.4.1 | Salesforce タブの自動更新機能を追加しました。 |
